@@ -99,8 +99,8 @@ class PesanController extends Controller
             'total' => $draft['qty'] * $harga,
             'service_method' => $draft['service_method'],
             'payment_method' => $data['payment_method'],
-            // QRIS dianggap lunas (simulasi). CASH baru lunas saat galon diambil.
-            'payment_status' => $data['payment_method'] === 'qris' ? 'lunas' : 'belum',
+            // Pesanan baru selalu "belum bayar" sampai admin memvalidasi pembayarannya.
+            'payment_status' => 'belum',
             'process_status' => 'menunggu',
             'scheduled_at' => $draft['scheduled_at'],
         ]);
@@ -123,10 +123,13 @@ class PesanController extends Controller
         ]);
     }
 
-    // DELETE: batalkan pesanan sendiri selama belum diproses
+    // DELETE: batalkan pesanan sendiri selama pembayaran belum divalidasi admin
     public function batal(Request $request, Order $order)
     {
-        abort_unless($order->user_id === $request->user()->id && $order->process_status === 'menunggu', 403);
+        abort_unless(
+            $order->user_id === $request->user()->id && $order->menunggu_validasi && $order->process_status === 'menunggu',
+            403
+        );
 
         $order->delete();
 

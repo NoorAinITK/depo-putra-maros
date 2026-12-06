@@ -1,0 +1,106 @@
+/* ==========================================================
+   TAMPILAN PC / LAPTOP (layar >= 992px)
+   HP tidak berubah. File ini dimuat SETELAH depo.css.
+   Setelah login: menu pindah ke sidebar kiri, isi halaman melebar.
+   Halaman tanpa menu (pilih peran, login, daftar) tetap berbentuk kartu di tengah.
+   ========================================================== */
+@media (min-width: 992px) {
+    body { background: #e9eef3; }
+
+    /* ---------- Setelah login: sidebar + konten ---------- */
+    .app:has(> .bottom-nav) {
+        max-width: 1180px;
+        min-height: calc(100vh - 48px);
+        margin: 24px auto;
+        padding-bottom: 0;
+        border-radius: 18px;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        box-shadow: 0 6px 30px rgba(0, 0, 0, .10);
+    }
+
+    /* menu bawah -> sidebar kiri */
+    .app:has(> .bottom-nav) > .bottom-nav {
+        position: static;
+        transform: none;
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        width: auto;
+        max-width: none;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 28px 14px;
+        border-top: 0;
+        border-right: 1px solid #000;
+        background: var(--soft2);
+    }
+    .app:has(> .bottom-nav) > .bottom-nav a {
+        flex: none;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 14px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        font-size: 22px;
+    }
+    .app:has(> .bottom-nav) > .bottom-nav a span { font-size: 15px; font-weight: 600; }
+    .app:has(> .bottom-nav) > .bottom-nav a:hover { background: var(--soft); opacity: 1; }
+    .app:has(> .bottom-nav) > .bottom-nav a.active { background: var(--soft); }
+
+    .app:has(> .bottom-nav) > .topbar { grid-column: 2; grid-row: 1; padding: 26px 40px 20px; }
+    .app:has(> .bottom-nav) > .topbar h1 { font-size: 22px; }
+
+    /* isi halaman: kartu daftar dibuat 2 kolom, selain itu selebar penuh */
+    .app:has(> .bottom-nav) > .content {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 12px 40px 40px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 28px;
+        align-content: start;
+    }
+    .content > * { grid-column: 1 / -1; }
+    .content > .order-wrap,
+    .content > .card.order,
+    .content > .list-row { grid-column: auto; }
+
+    /* form & blok teks tidak terlalu lebar */
+    .content > form,
+    .content > .summary-box,
+    .content > .success-page { max-width: 620px; width: 100%; }
+    .content > .tabs,
+    .content > .alert { max-width: 620px; }
+
+    /* beranda & dashboard */
+    .summary { max-width: 620px; }
+    .menu-big { max-width: 620px; padding: 28px 28px; }
+    .menu-grid { max-width: 620px; }
+    .chart, .detail, .profit, .stat-grid, .stat.wide, .total { max-width: 760px; }
+
+    /* profil: dua kolom sejajar */
+    .content > div[style*="margin:-16px"] { margin: 0 !important; max-width: 620px; }
+    .btn-row { max-width: 620px; }
+
+    .success-page { min-height: 50vh; }
+    .success-page .check { margin-top: 30px; }
+
+    /* ---------- Halaman tanpa menu: login, daftar, pilih peran ---------- */
+    .app:not(:has(> .bottom-nav)) {
+        max-width: 480px;
+        min-height: auto;
+        margin: 40px auto;
+        padding-bottom: 20px;
+        border-radius: 18px;
+        box-shadow: 0 6px 30px rgba(0, 0, 0, .10);
+    }
+}
+
+/* layar sangat lebar */
+@media (min-width: 1500px) {
+    .app:has(> .bottom-nav) { max-width: 1360px; }
+    .app:has(> .bottom-nav) > .content { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

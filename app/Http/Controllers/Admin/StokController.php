@@ -7,9 +7,6 @@ use App\Models\Order;
 
 class StokController extends Controller
 {
-    // Urutan status galon: menunggu -> diproses -> terisi -> selesai
-    private const LANJUT = ['menunggu' => 'diproses', 'diproses' => 'terisi', 'terisi' => 'selesai'];
-
     // READ: antrian galon hari ini
     public function index()
     {
@@ -25,20 +22,25 @@ class StokController extends Controller
         ]);
     }
 
-    // UPDATE: geser status satu langkah
+    // UPDATE: validasi pembayaran (admin memastikan pelanggan sudah bayar)
+    public function validasi(Order $order)
+    {
+        $order->update(['payment_status' => 'lunas']);
+
+        return back()->with('success', 'Pembayaran '.$order->customer_name.' divalidasi.');
+    }
+
+    // UPDATE: geser status satu langkah (pesanan online harus sudah divalidasi)
     public function update(Order $order)
     {
-        $berikut = self::LANJUT[$order->process_status] ?? null;
-
-        if ($berikut) {
-            $data = ['process_status' => $berikut];
-            // Pesanan CASH baru dibayar saat galon diambil -> otomatis lunas ketika selesai
-            if ($berikut === 'selesai') {
-                $data['payment_status'] = 'lunas';
-            }
-            $order->update($data);
+        if ($order->menunggu_validasi) {
+            return back()->withErrors(['status' => 'Validasi pembayaran dulu sebelum mengubah status.']);
         }
 
-        return back()->with('success', 'Status galon diperbarui.');
+        if ($berikut = $order->status_berikut) {
+            $order->update(['process_status' => $berikut]);
+        }
+
+        return back()->with('success', 'Status pesanan diperbarui.');
     }
 }

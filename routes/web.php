@@ -47,6 +47,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     Route::get('stok', [Admin\StokController::class, 'index'])->name('stok');
     Route::patch('stok/{order}', [Admin\StokController::class, 'update'])->name('stok.update');
+    Route::patch('pembayaran/{order}/validasi', [Admin\StokController::class, 'validasi'])->name('pembayaran.validasi');
 
     // CRUD pengeluaran (bahan hitung keuntungan)
     Route::resource('pengeluaran', Admin\PengeluaranController::class)

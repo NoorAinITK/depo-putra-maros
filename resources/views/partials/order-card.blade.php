@@ -9,6 +9,6 @@
     </div>
     <div class="amount">
         <b>Rp {{ number_format($order->total, 0, ',', '.') }}</b>
-        <span class="badge {{ $order->payment_status }}">{{ ucfirst($order->payment_status) }}</span>
+        <span class="badge {{ $order->payment_status }}">{{ $order->payment_status === 'lunas' ? 'Lunas' : 'Belum bayar' }}</span>
     </div>
 </div>

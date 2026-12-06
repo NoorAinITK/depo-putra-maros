@@ -5,11 +5,12 @@
 <div class="success-page">
     <div style="display:flex;flex-direction:column;align-items:center">
         <div class="check">✓</div>
-        <h2 style="font-size:24px;margin-top:40px">Pemesanan Berhasil!</h2>
+        <h2 style="font-size:24px;margin-top:40px">Pesanan Masuk!</h2>
+        <p style="margin:10px 0 0">Pesananmu sudah kami terima. Status berubah setelah admin memvalidasi pembayaranmu. Pantau di Riwayat.</p>
     </div>
     <div style="width:100%">
-        <p>Kembali ke Halaman untuk memesan galon</p>
-        <a class="btn primary" href="{{ route('user.beranda') }}">Kembali</a>
+        <a class="btn primary" href="{{ route('user.riwayat') }}" style="margin-bottom:10px">Lihat Riwayat</a>
+        <a class="btn outline" style="border-radius:16px;padding:15px" href="{{ route('user.beranda') }}">Kembali ke Beranda</a>
     </div>
 </div>
 @endsection

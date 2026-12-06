@@ -4,8 +4,6 @@
 @section('back', route('admin.dashboard'))
 
 @section('content')
-@php $aksi = ['menunggu' => 'Proses', 'diproses' => 'Tandai Terisi', 'terisi' => 'Selesai (Diambil)']; @endphp
-
 <div class="stat-grid">
     <div class="stat hl"><small>Sudah Terisi</small><strong>{{ $terisi }}</strong><small>Siap Di Ambil</small></div>
     <div class="stat"><small>Antri Diisi</small><strong>{{ $diproses }}</strong><small>Sedang Diproses</small></div>
@@ -22,14 +20,23 @@
         <div class="icon">💧</div>
         <div class="info">
             <strong>Galon - {{ $order->customer_name }}</strong>
-            <small>{{ $order->waktu->format('H.i') }} &middot; {{ $order->qty }} galon &middot; {{ ucfirst($order->service_method) }}</small>
+            <small>{{ $order->waktu->format('H.i') }} &middot; {{ $order->qty }} galon &middot; {{ ucfirst($order->service_method) }}
+                @if($order->source === 'online') &middot; {{ $order->order_type === 'terjadwal' ? 'Terjadwal' : 'Langsung' }} @endif
+            </small>
         </div>
         <div class="amount">
-            <span class="badge {{ $order->process_status }}">{{ ucfirst($order->process_status) }}</span>
-            <form method="POST" action="{{ route('admin.stok.update', $order) }}" style="margin-top:6px">
-                @csrf @method('PATCH')
-                <button class="btn-sm">{{ $aksi[$order->process_status] }}</button>
-            </form>
+            <span class="badge {{ $order->status_key }}">{{ $order->status_label }}</span>
+            @if($order->menunggu_validasi)
+                <form method="POST" action="{{ route('admin.pembayaran.validasi', $order) }}" style="margin-top:6px">
+                    @csrf @method('PATCH')
+                    <button class="btn-sm">Validasi Pembayaran</button>
+                </form>
+            @elseif($order->aksi_label)
+                <form method="POST" action="{{ route('admin.stok.update', $order) }}" style="margin-top:6px">
+                    @csrf @method('PATCH')
+                    <button class="btn-sm">{{ $order->aksi_label }}</button>
+                </form>
+            @endif
         </div>
     </div>
 @empty

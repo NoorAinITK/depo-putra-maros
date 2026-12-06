@@ -19,6 +19,7 @@
 
     @include('partials.qr')
 
-    <button class="btn primary">KONFIRMASI &amp; BAYAR</button>
+    <p class="muted" style="margin:6px 4px 14px">Setelah memilih, pesananmu masuk dengan status <b>Belum bayar</b>. Admin akan memvalidasi pembayaranmu, baru pesanan diproses.</p>
+    <button class="btn primary">KIRIM PESANAN</button>
 </form>
 @endsection
