@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', config('depo.nama'))</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/depo.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/depo-desktop.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/depo.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/depo-desktop.css') }}?v={{ filemtime(public_path('css/depo-desktop.css')) }}">
 </head>
 <body>
 <div class="app">
