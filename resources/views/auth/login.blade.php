@@ -2,6 +2,8 @@
 @section('title', $role === 'admin' ? 'Login Admin' : 'Login Pengguna')
 
 @section('content')
+<div class="auth-split">
+@include('partials.auth-side')
 <div class="auth">
     <p style="text-align:left;margin:0"><a href="{{ route('home') }}" style="font-size:28px">&larr;</a></p>
     <div style="font-size:80px;margin-top:20px">{{ $role === 'admin' ? '🏠' : '👤' }}</div>
@@ -21,5 +23,6 @@
         <p style="margin-top:36px">Belum punya akun?</p>
         <a class="btn outline" style="border-radius:16px;border-color:var(--blue);padding:15px" href="{{ route('register') }}">Daftar Sebagai Pengguna</a>
     @endif
+</div>
 </div>
 @endsection

@@ -90,13 +90,42 @@
 
     /* ---------- Halaman tanpa menu: login, daftar, pilih peran ---------- */
     .app:not(:has(> .bottom-nav)) {
-        max-width: 480px;
+        max-width: 1000px;
         min-height: auto;
-        margin: 40px auto;
-        padding-bottom: 20px;
+        margin: 5vh auto;
+        padding-bottom: 0;
         border-radius: 18px;
+        overflow: hidden;
         box-shadow: 0 6px 30px rgba(0, 0, 0, .10);
     }
+    .app:not(:has(> .bottom-nav)) > .content { padding: 0; }
+
+    /* dua kolom: panel biru (kiri) + form (kanan) */
+    .auth-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
+    .auth-side {
+        display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+        padding: 56px 52px; color: #fff;
+        background: linear-gradient(160deg, #0091ea 0%, #4fb8f7 100%);
+    }
+    .auth-side .side-logo {
+        width: 110px; height: 110px; border-radius: 50%; background: rgba(255, 255, 255, .25);
+        display: grid; place-items: center; font-size: 56px; margin-bottom: 28px;
+    }
+    .auth-side h2 { margin: 0 0 10px; font-size: 30px; line-height: 1.2; color: #fff; }
+    .auth-side p { margin: 0 0 28px; font-size: 16px; opacity: .95; }
+    .auth-side ul { list-style: none; margin: 0; padding: 0; }
+    .auth-side li { margin-bottom: 12px; font-size: 15px; font-weight: 600; }
+
+    .auth-split > .auth { align-self: center; padding: 40px 56px; }
+    .auth-split .auth-brand { display: none; }          /* sudah ada di panel kiri */
+    .auth-split .auth h2 { margin-top: 0; }
+    .auth-split .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .auth-split .stack > * { margin-bottom: 0; }
+}
+
+/* HP: panel biru disembunyikan */
+@media (max-width: 991.98px) {
+    .auth-side { display: none; }
 }
 
 /* layar sangat lebar */

@@ -2,6 +2,8 @@
 @section('title', 'Daftar Pengguna')
 
 @section('content')
+<div class="auth-split">
+@include('partials.auth-side')
 <div class="auth" style="padding-top:20px">
     <p style="text-align:left;margin:0"><a href="{{ route('login.form', 'user') }}" style="font-size:28px">&larr;</a></p>
     <h1 style="color:#2a2160;font-size:30px">Daftar sebagai<br>Pengguna</h1>
@@ -27,5 +29,6 @@
     </form>
 
     <p style="margin-top:20px">Sudah punya akun? <a class="link" href="{{ route('login.form', 'user') }}">Masuk disini</a></p>
+</div>
 </div>
 @endsection
